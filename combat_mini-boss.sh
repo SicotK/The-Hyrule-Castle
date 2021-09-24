@@ -17,6 +17,7 @@ HEALPOTION=30
 
 function combatBokolin(){
 
+    
     BokolinHP=30
 
     while [[ $BokolinHP -gt 0 && $LinkHP -gt 0 ]];
@@ -26,24 +27,24 @@ function combatBokolin(){
 
 	echo "Link's HP =$LinkHP/60"
 	echo "Bokolin's HP =$BokolinHP/30"
-
 	echo "It's your turn, please CHOOSE your "
 	echo "  ATTACK         HEAL "
-
 	
 	read -p  "choosen : " action 
 
 	if [[ $action == "attack" ]]
-	then
-	    
-	    echo "You land a strong hit." && BokolinHP=$(($BokolinHP-$LinkSTR))
+
+
+        then
+	    echo " You land a strong hit." && BokolinHP=$(($BokolinHP-$LinkSTR))
+
 	else
-	    echo "You use an heal potion." && LinkHP=$(($LinkHP+$HEALPOTION))
+            echo " You used an Heal Potion." && LinkHP=$(($LinkHP+$HEALPOTION))
+
 	fi     
 
-
 	if [[ $BokolinHP -gt 0 ]];then      
-            echo "The boss attacks you." && LinkHP=$(($LinkHP-$BokolinSTR))
+            echo " The Bokolin attacks You ! " && LinkHP=$(($LinkHP-$BokolinSTR))
 	fi
 
 
@@ -51,12 +52,21 @@ function combatBokolin(){
 	    floor=$(($floor +1))
 	fi
 
+
     done
+
+    
 }
-while [[ $floor -lt 9 ]];do
+
+
+while [[ $floor -lt 9 ]];
+
+do
+
     combatBokolin
     
     echo "You have defeated the Bokolin, you can go to the next floor."
+
 done	   
 	 
 	     
